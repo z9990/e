@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AOB — 기관 정보</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="departments.css">
+<script defer src="data.js"></script>
+<script defer src="department-data.js"></script>
+<script defer src="department.js"></script>
+</head>
+<body class="record-page department-page">
+<div class="record-top">
+ <a class="record-brand" href="index.html#home" aria-label="AOB 기록망 홈"><img src="img/logo.webp" alt=""><strong>AOB</strong></a>
+ <div class="record-crumb mono"><a href="index.html#agency">기관 정보</a><span>/</span><span id="dept-crumb">열람</span></div>
+ <a class="record-return" href="index.html#agency">기관 목록</a>
+</div>
+<main id="dept-main"></main>
+<div class="department-bottom"><label for="department-picker">다른 부서 열람</label><select id="department-picker"></select><a href="index.html#agency">기관 목록</a></div>
+</body>
+</html>

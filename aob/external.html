@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101115">
+<meta name="description" content="AOB 제2구역 기록망에 접속한 외부단체의 페이지.">
+<title>외부 연결 — AOB</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="external.css">
+<script defer src="external-data.js"></script>
+<script defer src="external.js"></script>
+</head>
+<body class="external-page" data-faction="save">
+<div class="relay-shell">
+  <div class="relay-top">
+    <a href="index.html#external" class="relay-return"><img src="img/logo.webp" alt=""><span>AOB 기록망 복귀</span></a>
+    <div class="relay-auth mono"><i></i><span>비인가 외부 세션</span><button id="relay-animation" type="button" aria-pressed="true" title="연출 켜기 또는 끄기">연출 켜짐</button></div>
+  </div>
+  <div class="relay-nav" aria-label="외부단체 선택">
+    <a href="?faction=save" data-faction-link="save">SAVE THE □□□</a>
+    <a href="?faction=cat" data-faction-link="cat">살쾡이단</a>
+  </div>
+  <main class="relay-content" id="relay-content"></main>
+  <div class="relay-footer"><a href="index.html#external">AOB 기록망으로 돌아가기</a><span class="mono">EXTERNAL SESSION</span></div>
+</div>
+<div id="relay-overlay" class="relay-overlay" data-state="live" hidden>
+ <div class="relay-scan" aria-hidden="true"></div>
+ <div class="relay-fragments" id="relay-fragments" aria-hidden="true"></div>
+ <div class="relay-focus" role="status" aria-live="polite" aria-atomic="true">
+  <div class="relay-overlay-code mono" id="relay-label"></div>
+  <strong id="relay-speaker"></strong>
+  <span id="relay-message"></span>
+ </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AOB — 개체 기록</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="records.css">
+<script defer src="anomaly-data.js"></script>
+<script defer src="signal.js"></script>
+<script defer src="record.js"></script>
+</head>
+<body class="record-page">
+<div class="record-top">
+ <a class="record-brand" href="index.html#home" aria-label="AOB 기록망 홈"><img src="img/logo.webp" alt=""><strong>AOB</strong></a>
+ <div class="record-crumb mono"><a href="index.html#entities">이상개체 기록</a><span>/</span><span id="crumb">열람</span></div>
+ <a class="record-return" href="index.html#entities">기록 목록</a>
+</div>
+<main id="record-main"><div class="loading">기록 불러오는 중</div></main>
+<div class="record-bottom"><a id="record-prev" href="index.html#entities">이전 기록</a><label>다른 개체 열람<select id="record-picker" aria-label="다른 개체 열람"></select></label><a id="record-next" href="index.html#entities">다음 기록</a></div>
+<div class="signal-event" aria-hidden="true" hidden><div class="signal-event-code mono"></div><strong></strong><span></span></div>
+</body>
+</html>

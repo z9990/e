@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AOB — 제2구역 기록보관소</title>
+<meta name="description" content="이상현상 작전기구 동아시아 본부. 제2구역 내부 인원 기록, 이상개체 관측 자료 및 시설 기록.">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="external.css">
+<link rel="stylesheet" href="departments.css">
+<script defer src="data.js"></script>
+<script defer src="anomaly-data.js"></script>
+<script defer src="signal.js"></script>
+<script defer src="external-data.js"></script>
+<script defer src="department-data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 531 104"><path fill="currentColor" fill-rule="evenodd" d="M0 104 72 0h42l72 104h-40l-14-21H54l-14 21Zm71-47h44L93 23ZM189 23 217 0h112l28 23v58l-28 23H217l-28-23Zm34 11v36l11 9h78l11-9V34l-11-9h-78ZM379 0h125l24 20v21l-14 11 17 12v20l-24 20H379Zm33 24v17h76l6-5v-7l-6-5zm0 39v17h78l6-5v-7l-6-5z"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+<symbol id="archive" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3ZM4 3h7l2 2h7"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a class="logo" href="#home" aria-label="AOB 홈"><img src="img/logo.webp" alt=""><svg viewBox="0 0 531 104"><use href="#brand"/></svg></a>
+<div class="side-label mono">SECTOR 02 / 동아시아 본부</div><nav id="nav" aria-label="기록망 메뉴"><a href="#home" class="active">기록망 홈</a><a href="#people">인원 기록</a><a href="#entities">이상개체</a><a href="#agency">기관 정보</a><a href="#external">외부단체</a><a href="#base">시설 기록</a></nav>
+<div class="actions"><button id="find" class="icon" aria-label="통합 검색"><svg><use href="#glass"/></svg><span>통합 검색</span><kbd>Ctrl K</kbd></button><button class="icon" id="toggle" aria-label="메뉴" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
+</div></header>
+<main>
+<div class="archive-bar wrap"><span class="mono path">AOB / 내부 기록망 / SECTOR 02</span><span class="net mono"><i></i> RESTRICTED</span></div>
+<section id="home" class="wrap">
+<h1>제2구역 기록보관소</h1>
+<p class="sub">동아시아 본부 · 내부 열람</p>
+</section>
+<section id="people" class="wrap records"></section>
+<section id="entities" class="wrap records"></section>
+<section id="agency" class="wrap"></section>
+<section id="external" class="wrap">
+<div class="head"><h2><b></b>외부단체<span class="mono">EXTERNAL RELAY</span></h2><div class="rule"></div></div>
+<div class="relay-index registered-index"><p class="relay-warning"><span class="mono">REGISTERED ORGANIZATIONS</span> · 등록 외부단체</p>
+<div class="relay-links">
+<a href="affiliations.html?faction=hero"><span>히어로연합</span><small>협력 단체 · 인원 4명</small></a>
+<a href="affiliations.html?faction=villain"><span>빌런연합</span><small>적대 단체 · 인원 4명</small></a>
+</div></div>
+<div class="relay-index unregistered-index"><p class="relay-warning"><span class="mono">UNAUTHORIZED CONNECTION</span> · 비인가 연결이 감지되었습니다.</p>
+<div class="relay-links">
+<a href="external.html?faction=save" data-relay="save"><span>SAVE THE □□□</span><small>외부 연결</small></a>
+<a href="external.html?faction=cat" data-relay="cat"><span>살쾡이단</span><small>외부 연결</small></a>
+</div></div></section>
+<section id="base" class="wrap"></section>
+</main>
+<footer><div class="wrap"><a href="#home" class="logo" aria-label="AOB 홈"><img src="img/logo.webp" alt=""><svg viewBox="0 0 531 104"><use href="#brand"/></svg></a><span class="mono">SECTOR 02 &nbsp; / &nbsp; INTERNAL ARCHIVE</span><button id="return">맨 위로</button></div></footer>
+<div class="signal-event" aria-hidden="true" hidden><div class="signal-event-code mono"></div><strong></strong><span></span></div>
+<dialog id="modal" aria-labelledby="title"><div id="panel"></div><div class="signal-event" aria-hidden="true" hidden><div class="signal-event-code mono"></div><strong></strong><span></span></div><button class="icon close" aria-label="닫기"><svg><use href="#exit"/></svg></button></dialog>
+</body></html>
