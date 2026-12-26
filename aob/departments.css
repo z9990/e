@@ -1,0 +1,158 @@
+/* Organization directory replaces the earlier shared department tab. */
+.dept-overview{display:grid;grid-template-columns:1.08fr 1fr;min-height:240px;background:#171617;border:1px solid var(--line);overflow:hidden}
+.dept-overview>img{width:100%;height:100%;max-height:300px;object-fit:cover;filter:saturate(.75)}
+.dept-overview>div{align-self:center;padding:clamp(20px,3vw,38px)}
+.dept-overview .mono{color:var(--accent)}
+.dept-overview h3{margin:8px 0 10px;line-height:1.25}
+.dept-overview p{color:var(--muted)}
+.dept-read{display:inline-block;margin-top:16px;border:1px solid #65504d;padding:7px 11px;font-size:.9rem;color:#e9c3ba}
+.dept-overview:hover,.dept-card:hover{border-color:var(--accent)}
+.dept-directory-group{margin:22px 0 0}
+.dept-directory-group>h3{font-size:1rem;letter-spacing:-.01em;color:var(--muted);margin:0 0 10px}
+.dept-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dept-card{position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;min-height:162px;border:1px solid var(--line);background:#151515;color:#fff}
+.dept-card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.dept-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0b0bee 0%,#0b0b0ba6 42%,#0b0b0b13 100%)}
+.dept-card-copy{padding:14px;min-width:0}
+.dept-card-copy .mono{color:#d6afa5;font-size:.73rem;line-height:1.3}
+.dept-card-copy strong{display:block;font-size:1.2rem;line-height:1.3;letter-spacing:-.04em;margin:4px 0}
+.dept-card-copy p{font-size:.87rem;color:#d3cecb;line-height:1.5}
+.dept-card[data-dept=luru]{max-width:480px;grid-column:span 2}
+.dept-card[data-dept=luru]>img{object-position:50% 30%}
+.department-page{--dept-accent:#d28b80;--dept-border:#514443;--dept-surface:#181718}
+.department-page main{padding-top:25px}
+.department-dossier{max-width:1160px;margin:0 auto;color:#eee9e5}
+.dept-title{min-width:0}.dept-title .mono{color:var(--dept-accent);margin-bottom:10px}.dept-title h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.15;letter-spacing:-.055em;margin-bottom:10px}
+.dept-subtitle{color:#d7d0cb;font-size:clamp(1rem,2vw,1.3rem)}
+.dept-cover{position:relative;isolation:isolate;min-height:340px;display:flex;align-items:flex-end;padding:clamp(22px,4vw,45px);border:1px solid var(--dept-border);overflow:hidden;margin-bottom:26px}
+.dept-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.dept-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050505eb 0%,#08080844 65%,transparent)}
+.dept-copy{border-top:1px solid var(--dept-border);padding:20px 0;margin-bottom:15px}
+.dept-copy h2,.dept-roster h2,.press-disclosure h2{font-size:1.2rem;color:var(--dept-accent);margin:0 0 12px;letter-spacing:-.02em}
+.dept-copy p,.dept-roster p,.department-dossier>div p{color:#cec9c4;line-height:1.8}
+.dept-columns{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.dept-related{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.dept-crosslink{display:inline-flex;align-items:center;min-height:43px;border:1px solid var(--dept-border);padding:8px 13px;color:var(--dept-accent);font-size:.93rem;background:#111}
+.dept-crosslink:hover{border-color:var(--dept-accent);color:#fff}
+.dept-roster{border-top:1px solid var(--dept-border);padding:20px 0;margin:12px 0}
+.dept-member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:9px;max-width:880px}
+.dept-person{min-width:0;display:flex;flex-direction:column;background:#141415;border:1px solid var(--dept-border);overflow:hidden}
+.dept-person>img{width:100%;aspect-ratio:1216/832;object-fit:cover;filter:saturate(.9)}
+.dept-person>div{display:flex;flex-direction:column;padding:10px 12px;min-height:72px;gap:4px}
+.dept-person .mono{font-size:.78rem;color:#a9a5a2;letter-spacing:.01em;line-height:1.4}
+.dept-person strong{font-size:1.15rem;line-height:1.35}
+.dept-person:hover{border-color:var(--dept-accent)}
+.dept-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;border:1px solid var(--dept-border);background:var(--dept-border);margin-top:12px}
+.dept-flow>div{padding:14px 10px;background:var(--dept-surface);text-align:center;font-size:.93rem;color:#eeeae6}
+.department-bottom{max-width:1160px;margin:0 auto;padding:10px clamp(16px,5vw,72px) 28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.department-bottom select{color:#eee;background:#151515;border:1px solid var(--line);padding:8px 15px;min-height:42px;font:inherit}
+.department-bottom>a{margin-left:auto;padding:8px 12px;border:1px solid var(--line)}
+/* The Pentarch: ceremonial monochrome with explicitly separated seats. */
+[data-department=pentarch]{--dept-accent:#d1b6a9;--dept-border:#5d4b45;--dept-surface:#1c1717}
+.pentarch-cover{position:relative;isolation:isolate;text-align:center;min-height:390px;display:grid;place-items:end center;padding:38px 24px;border:1px solid var(--dept-border);overflow:hidden}
+.pentarch-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:center 40%}
+.pentarch-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e,#0008 38%,transparent 80%);z-index:-1}
+.pentarch-cover>div{max-width:740px}
+.pentarch-cover .dept-title h1{letter-spacing:.08em}
+.pentarch-cover>div>p{margin-top:12px}
+.pentarch-seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pentarch-seats .dept-person>img{aspect-ratio:.85;object-position:45% 35%;filter:saturate(.8)}
+.pentarch-seats .dept-person>div{border-top:1px solid var(--dept-border);text-align:center}
+.pentarch-seats .dept-person:nth-child(3){border-color:#9e5a54;background:#1c1415}
+.pentarch-seats .dept-person:nth-child(3)>img{object-fit:contain;background:#0f0f10}
+.pentarch-seats .dept-person:nth-child(3) .mono{color:#d38a7c}
+/* Administration: meeting transcript, roster alongside. */
+[data-department=administration]{--dept-accent:#c5ac82;--dept-border:#5c5041;--dept-surface:#201c18}
+.admin-cover>img{object-position:center 37%}
+.admin-document{display:grid;grid-template-columns:1.2fr 1fr;gap:23px}
+.admin-sheet{padding:18px 22px;border:1px solid var(--dept-border);background:linear-gradient(135deg,#251f19,#151415)}
+.admin-sheet .dept-copy:first-child{border-top:0;padding-top:0}
+.admin-sheet .dept-copy:last-child{margin-bottom:0}
+.admin-document .dept-roster{margin:0;border:1px solid var(--dept-border);padding:18px}
+.admin-document .dept-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Public affairs: press interview and disclosed narrative. */
+[data-department=public]{--dept-accent:#a6c8db;--dept-border:#415361;--dept-surface:#191f26}
+.press-layout{display:grid;grid-template-columns:1fr 1.05fr;background:#141b22;border:1px solid var(--dept-border);margin-bottom:20px}
+.press-copy{padding:clamp(22px,4vw,44px);align-self:center}
+.press-copy>p{margin-top:16px}
+.press-layout>img{width:100%;height:100%;min-height:325px;object-fit:cover}
+.press-disclosure{border:1px solid var(--dept-border);border-left:4px solid var(--dept-accent);padding:23px;background:#17212a;margin-bottom:23px}
+.press-disclosure p{color:#d5dce2;margin-bottom:16px;line-height:1.8}
+/* FDU: three individual operation panels. */
+[data-department=fdu]{--dept-accent:#a6c6de;--dept-border:#48545a;--dept-surface:#161c20}
+.fdu-cover{min-height:320px}
+.fdu-cover>img{object-position:50% 35%}
+.fdu-teams{display:grid;gap:18px}
+.fdu-team{--dept-accent:#a6c6de;border:1px solid var(--dept-border);padding:15px;background:#151719}
+.fdu-team[data-team=크레이지]{--dept-accent:#e4c074;--dept-border:#655945;background:#1c1915}
+.fdu-team[data-team=위치스]{--dept-accent:#c6a4e6;--dept-border:#51435f;background:#191620}
+.team-shot{position:relative;isolation:isolate;min-height:200px;display:flex;align-items:flex-end;padding:17px;overflow:hidden}
+.team-shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 37%;z-index:-2}
+.team-shot:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 80%);z-index:-1}
+.team-shot .mono{color:var(--dept-accent)}
+.team-shot h2{font-size:clamp(1.5rem,3vw,2.3rem)}
+.fdu-team>p{padding:15px 3px}
+.fdu-team .dept-member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fdu-team[data-team=크레이지] .dept-member-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:590px}
+/* RIU: internal emergency operations. */
+[data-department=riu]{--dept-accent:#e7a69b;--dept-border:#6b4743;--dept-surface:#221818}
+.riu-board{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#1b1515;border:1px solid var(--dept-border);margin-bottom:24px}
+.riu-board>.dept-title{padding:32px;align-self:center}
+.riu-board>img{width:100%;height:100%;max-height:350px;object-fit:cover;object-position:50% 35%}
+.riu-alert{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 21px;background:#391d1a;border-top:1px solid #9b6259}
+.riu-alert strong{font-size:1.2rem;color:#ffd0c6}
+.riu-alert .mono{color:#e6b5a8}.riu-alert p{color:#ecbdb1!important}
+/* ISU: restricted internal security. */
+[data-department=isu]{--dept-accent:#d7a19b;--dept-border:#67413f;--dept-surface:#211515}
+.isu-document{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--dept-border);background:#161315;margin-bottom:28px}
+.isu-visual{min-height:340px}.isu-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(.65)}
+.isu-brief{align-self:center;padding:clamp(20px,3vw,38px)}
+.isu-banner{border:1px solid #995b57;padding:9px 11px;color:#ffb0a7;background:#301615;margin:17px 0}
+.isu-brief>p{line-height:1.85;color:#d9cdca}
+[data-department=isu] .dept-member-grid,[data-department=security] .dept-member-grid,[data-department=research] .dept-member-grid,[data-department=luru] .dept-member-grid{max-width:290px}
+/* Security facilities: monitored spaces and interdepartmental handoff. */
+[data-department=security]{--dept-accent:#cdc0a6;--dept-border:#4f4b43;--dept-surface:#1b1b18}
+.security-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;border:1px solid var(--dept-border);background:#191919;margin-bottom:24px}
+.security-grid>img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.security-grid>div{padding:clamp(22px,3vw,35px)}
+/* Intelligence: evidence board. */
+[data-department=intelligence]{--dept-accent:#b2d4d5;--dept-border:#43585a;--dept-surface:#1a2224}
+.intel-board{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:15px;padding:18px;border:1px solid var(--dept-border);background:repeating-linear-gradient(0deg,transparent 0 29px,#33525322 29px 30px),#121b1d;margin-bottom:22px}
+.intel-board>div{padding:15px}.intel-board p+p{margin-top:12px}
+.intel-board>img{width:100%;height:100%;min-height:230px;object-fit:cover;border:1px solid var(--dept-border)}
+[data-department=intelligence] .dept-member-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px}
+/* Research: laboratory documentation. */
+[data-department=research]{--dept-accent:#b7d4c6;--dept-border:#435951;--dept-surface:#1b2421}
+.research-layout{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--dept-border);background:#141c19;margin-bottom:22px}
+.research-layout>div{padding:30px;align-self:center}.research-layout>img{width:100%;height:100%;min-height:250px;object-fit:cover}
+.research-document{padding:18px 24px 24px;background:#18231e;border:1px solid var(--dept-border);margin-bottom:23px}
+.research-document .dept-copy{border-top:0;padding-top:0}
+/* LURU: a distinct system-support panel. */
+[data-department=luru]{--dept-accent:#a5e3e9;--dept-border:#345e67;--dept-surface:#14232b}
+.luru-interface{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;background:linear-gradient(135deg,#152c37,#0e171b);border:1px solid var(--dept-border);margin-bottom:22px}
+.luru-interface>img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.luru-interface>div{padding:30px}.luru-interface p+p{margin-top:12px}
+@media(max-width:950px){.dept-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dept-card[data-dept=luru]{grid-column:auto}}
+@media(max-width:650px){
+ .dept-overview{grid-template-columns:1fr;min-height:0}.dept-overview>img{height:auto;aspect-ratio:16/8;max-height:none}.dept-overview>div{padding:18px}
+ .dept-card{min-height:154px}.dept-card-copy{padding:11px}.dept-card-copy strong{font-size:1rem}.dept-card-copy .mono{font-size:.68rem}.dept-card-copy p{font-size:.81rem}
+ .dept-cover{min-height:265px;margin-bottom:20px}.fdu-cover{min-height:230px}.dept-columns,.admin-document,.press-layout,.riu-board,.isu-document,.security-grid,.intel-board,.research-layout,.luru-interface{grid-template-columns:1fr;gap:0}.dept-columns{gap:10px}
+ .pentarch-cover{min-height:320px;padding:22px 15px}.pentarch-seats{grid-template-columns:repeat(2,minmax(0,1fr))}.pentarch-seats .dept-person:nth-child(3){grid-column:span 2;width:50%;justify-self:center}
+ .press-layout>img,.riu-board>img,.isu-visual,.security-grid>img,.intel-board>img,.research-layout>img,.luru-interface>img{min-height:0;height:auto;aspect-ratio:1216/832;object-fit:cover}
+ .press-layout>img{grid-row:1}.riu-board>img{grid-row:1}.riu-board>.dept-title{padding:22px}.riu-alert{padding:12px}.team-shot{min-height:158px}
+ .fdu-team{padding:10px}.fdu-team .dept-member-grid{gap:6px}.fdu-team .dept-person>div{padding:8px}.fdu-team .dept-person strong{font-size:1rem}.fdu-team .dept-person .mono{font-size:.7rem}
+ .dept-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.department-bottom{padding-bottom:20px}
+}
+
+/* Temporary text-only banners; source illustrations retained for later replacement. */
+.riu-board.banner-hidden{grid-template-columns:1fr;}
+.dept-overview.banner-hidden{grid-template-columns:1fr;min-height:0}
+.dept-card.banner-hidden{align-items:center}
+.dept-card.banner-hidden::before,.dept-cover.banner-hidden::before{display:none}
+.origin-cover.banner-hidden{min-height:0;align-items:center;background:var(--dept-surface)}
+
+/* Preserve the new command-center insignia and RIU detectors in banner crops. */
+.dept-overview>img{object-position:50% 15%}
+.origin-cover{min-height:clamp(290px,42vw,500px)}
+.origin-cover>img{object-position:50% 15%}
+.dept-card[data-dept=riu]>img,.riu-board>img{object-position:50% 22%}

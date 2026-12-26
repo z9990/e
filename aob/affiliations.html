@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AOB — 등록 외부단체</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="external.css">
+<script defer src="external-data.js"></script>
+<script defer src="affiliations.js"></script>
+</head>
+<body class="record-page registered-page">
+<div class="record-top">
+ <a class="record-brand" href="index.html#home" aria-label="AOB 기록망 홈"><img src="img/logo.webp" alt=""><strong>AOB</strong></a>
+ <div class="record-crumb mono"><a href="index.html#external">외부단체 기록</a><span>/</span><span id="affiliate-crumb">등록 기록</span></div>
+ <a class="record-return" href="index.html#external">기록 목록</a>
+</div>
+<main id="affiliate-main">
+ <div class="dossier">
+ <div class="filters registered-tabs" aria-label="등록 외부단체">
+  <a href="?faction=hero" data-affiliate="hero">히어로연합</a>
+  <a href="?faction=villain" data-affiliate="villain">빌런연합</a>
+ </div>
+ <div id="affiliate-record"></div>
+ </div>
+</main>
+</body>
+</html>

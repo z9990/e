@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AOB — 제2구역 기록보관소</title>
+<meta name="description" content="이상현상 작전기구 동아시아 본부. 제2구역 내부 인원 기록, 이상개체 관측 자료 및 시설 기록.">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="external.css">
+<link rel="stylesheet" href="departments.css">
+<style>
+/* Initial terminal reception: short, non-blocking and independent of record signal events. */
+html.aob-entry::before{content:"";position:fixed;inset:0;background:#0b0b0c;opacity:var(--entry-cover,1);pointer-events:none;z-index:2147483645}
+#aob-entry-noise{display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483646}
+html.aob-entry #aob-entry-noise{display:block}
+html.aob-entry body>header,html.aob-entry main,html.aob-entry footer{translate:var(--entry-shift,0px) 0;filter:brightness(var(--entry-light,1)) saturate(var(--entry-sat,1))}
+@media(prefers-reduced-motion:reduce){html.aob-entry::before,#aob-entry-noise{display:none!important}html.aob-entry body>header,html.aob-entry main,html.aob-entry footer{translate:none;filter:none}}
+</style>
+<script>
+(()=>{try{
+ const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduce.matches||document.hidden)return;
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(nav?.type==='back_forward')return;
+ if(nav?.type!=='reload'&&document.referrer){
+  const from=new URL(document.referrer);
+  if(from.origin===location.origin&&from.pathname.startsWith(new URL('.',location.href).pathname))return;
+ }
+ root.classList.add('aob-entry');
+ const cleanup=()=>{root.classList.remove('aob-entry');for(const key of ['cover','shift','light','sat'])root.style.removeProperty('--entry-'+key)};
+ const fallback=setTimeout(cleanup,1600);
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(!root.classList.contains('aob-entry'))return;
+  const c=document.getElementById('aob-entry-noise'),g=c.getContext('2d');
+  if(!g){clearTimeout(fallback);cleanup();return}
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const w=c.width=Math.min(innerWidth,1440),h=c.height=Math.min(innerHeight,900);
+  const pulses=[[0,95,.91],[145,230,.67],[305,375,.40],[470,510,.24],[655,690,.12]];
+  const start=performance.now();let frame=0,stopped=false,nextSample=0;
+  function finish(){if(stopped)return;stopped=true;cancelAnimationFrame(frame);clearTimeout(fallback);g.clearRect(0,0,w,h);cleanup();document.removeEventListener('pointerdown',finish);document.removeEventListener('keydown',finish);reduce.removeEventListener('change',finish)}
+  document.addEventListener('pointerdown',finish,{once:true,passive:true});
+  document.addEventListener('keydown',finish,{once:true});
+  reduce.addEventListener('change',finish,{once:true});
+  function render(now){
+   if(stopped||!root.classList.contains('aob-entry')){finish();return}
+   const t=now-start;if(t>=850||document.hidden){finish();return}
+   const hit=pulses.find(([a,b])=>t>=a&&t<b);
+   // Start dark; let the actual archive emerge between asymmetric data-loss bursts.
+   const base=Math.max(0,1-t/480);
+   root.style.setProperty('--entry-cover',String(Math.min(.94,base*.80+(hit?hit[2]*.14:0))));
+   if(t>=nextSample){
+    nextSample=t+rand(30,58);g.clearRect(0,0,w,h);
+    const power=hit?hit[2]:0;
+    root.style.setProperty('--entry-shift',power?Math.round(rand(-10,10)*power)+'px':'0px');
+    root.style.setProperty('--entry-light',String(power?1-power*.20:1));
+    root.style.setProperty('--entry-sat',String(power?1-power*.55:1));
+    if(power){
+     for(let i=0;i<Math.ceil(17*power+3);i++){
+      const y=rand(0,h),bh=rand(1,Math.max(3,h*.045*power)),x=rand(-w*.12,w*.90),bw=rand(w*.12,w*.95);
+      g.fillStyle=i%4===0?'rgba(114,147,151,'+rand(.06,.18)*power+')':i%4===1?'rgba(123,83,83,'+rand(.07,.22)*power+')':'rgba(5,7,10,'+rand(.24,.76)*power+')';
+      g.fillRect(x,y,bw,bh);
+      if(i%3===0){g.fillStyle='rgba(143,151,152,'+rand(.10,.24)*power+')';g.fillRect(x,y,bw*rand(.2,.8),1)}
+     }
+     for(let i=0;i<180*power;i++){
+      const y=rand(0,h),x=rand(0,w);
+      g.fillStyle=i%3?'rgba(118,124,128,.12)':'rgba(10,12,14,.28)';g.fillRect(x,y,rand(2,18),rand(1,3));
+     }
+    }
+   }
+   frame=requestAnimationFrame(render)
+  }
+  frame=requestAnimationFrame(render)
+ },{once:true});
+}catch(e){document.documentElement.classList.remove('aob-entry')}})();
+</script>
+<script defer src="data.js"></script>
+<script defer src="anomaly-data.js"></script>
+<script defer src="signal.js"></script>
+<script defer src="external-data.js"></script>
+<script defer src="department-data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="aob-entry-noise" aria-hidden="true"></canvas>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 531 104"><path fill="currentColor" fill-rule="evenodd" d="M0 104 72 0h42l72 104h-40l-14-21H54l-14 21Zm71-47h44L93 23ZM189 23 217 0h112l28 23v58l-28 23H217l-28-23Zm34 11v36l11 9h78l11-9V34l-11-9h-78ZM379 0h125l24 20v21l-14 11 17 12v20l-24 20H379Zm33 24v17h76l6-5v-7l-6-5zm0 39v17h78l6-5v-7l-6-5z"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+<symbol id="archive" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3ZM4 3h7l2 2h7"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a class="logo" href="#home" aria-label="AOB 홈"><img src="img/logo.webp" alt=""><svg viewBox="0 0 531 104"><use href="#brand"/></svg></a>
+<div class="side-label mono">SECTOR 02 / 동아시아 본부</div><nav id="nav" aria-label="기록망 메뉴"><a href="#home" class="active">기록망 홈</a><a href="#people">인원 기록</a><a href="#entities">이상개체</a><a href="#agency">기관 정보</a><a href="#external">외부단체</a><a href="#base">시설 기록</a></nav>
+<div class="actions"><button id="find" class="icon" aria-label="통합 검색"><svg><use href="#glass"/></svg><span>통합 검색</span><kbd>Ctrl K</kbd></button><button class="icon" id="toggle" aria-label="메뉴" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
+</div></header>
+<main>
+<div class="archive-bar wrap"><span class="mono path">AOB / 내부 기록망 / SECTOR 02</span><span class="net mono"><i></i> RESTRICTED</span></div>
+<section id="home" class="wrap">
+<h1>제2구역 기록보관소</h1>
+<p class="sub">동아시아 본부 · 내부 열람</p>
+</section>
+<section id="people" class="wrap records"></section>
+<section id="entities" class="wrap records"></section>
+<section id="agency" class="wrap"></section>
+<section id="external" class="wrap">
+<div class="head"><h2><b></b>외부단체<span class="mono">EXTERNAL RELAY</span></h2><div class="rule"></div></div>
+<div class="relay-index registered-index"><p class="relay-warning"><span class="mono">REGISTERED ORGANIZATIONS</span> · 등록 외부단체</p>
+<div class="relay-links">
+<a href="affiliations.html?faction=hero"><span>히어로연합</span><small>협력 단체 · 인원 4명</small></a>
+<a href="affiliations.html?faction=villain"><span>빌런연합</span><small>적대 단체 · 인원 4명</small></a>
+</div></div>
+<div class="relay-index unregistered-index"><p class="relay-warning"><span class="mono">UNAUTHORIZED CONNECTION</span> · 비인가 연결이 감지되었습니다.</p>
+<div class="relay-links">
+<a href="external.html?faction=save" data-relay="save"><span>SAVE THE □□□</span><small>외부 연결</small></a>
+<a href="external.html?faction=cat" data-relay="cat"><span>살쾡이단</span><small>외부 연결</small></a>
+</div></div></section>
+<section id="base" class="wrap"></section>
+</main>
+<footer><div class="wrap"><a href="#home" class="logo" aria-label="AOB 홈"><img src="img/logo.webp" alt=""><svg viewBox="0 0 531 104"><use href="#brand"/></svg></a><span class="mono">SECTOR 02 &nbsp; / &nbsp; INTERNAL ARCHIVE</span><button id="return">맨 위로</button></div></footer>
+<div class="signal-event" aria-hidden="true" hidden><div class="signal-event-code mono"></div><strong></strong><span></span></div>
+<dialog id="modal" aria-labelledby="title"><div id="panel"></div><div class="signal-event" aria-hidden="true" hidden><div class="signal-event-code mono"></div><strong></strong><span></span></div><button class="icon close" aria-label="닫기"><svg><use href="#exit"/></svg></button></dialog>
+</body></html>
